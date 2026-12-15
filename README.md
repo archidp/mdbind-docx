@@ -36,7 +36,7 @@ Get-FileHash .\MDBind-1.0.0-Portable.zip -Algorithm SHA256
 SHA-256 · v1.0.0
 
 ```text
-e3cf40a8742ef654b73728d711ccc203390b52fafacd8d41d471d8d5ca3c40bd
+29c30e210da6ffb8c9199243edf76fbb52179a767244d1a70d49d2fd747f0b5f
 ```
 
 ![Modifica del Markdown nella sezione di riepilogo](docs/editor1.png)
