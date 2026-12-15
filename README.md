@@ -2,13 +2,13 @@
 
 Scrivi in Markdown, impagina con Word. MDBind collega i tuoi testi alle sezioni di un modello DOCX, mostra l’anteprima e genera documenti Word e PDF. L’interfaccia è in italiano.
 
-[Scarica MDBind 1.0.0 per Windows](https://github.com/archidp/mdbind-docx/releases/download/v1.0.0/MDBind-1.0.0-Portable.zip) · [Guida](cam_editor/primi_passi.html) · [Licenza](LICENSE)
+[Scarica MDBind 1.0.1 per Windows](https://github.com/archidp/mdbind-docx/releases/download/v1.0.1/MDBind-1.0.1-Portable.zip) · [Guida](cam_editor/primi_passi.html) · [Licenza](LICENSE)
 
 ![MDBind con la relazione dimostrativa e l’anteprima Word](docs/editor0.png)
 
 ## Avvio rapido
 
-1. Scarica lo ZIP portatile dalla [pagina delle versioni](https://github.com/archidp/mdbind-docx/releases). Scegli MDBind-1.0.0-Portable.zip, non l’archivio automatico dei sorgenti.
+1. Scarica lo ZIP portatile dalla [pagina delle versioni](https://github.com/archidp/mdbind-docx/releases). Scegli MDBind-1.0.1-Portable.zip, non l’archivio automatico dei sorgenti.
 2. Verifica l’impronta indicata sotto ed estrai l’intera cartella in una posizione scrivibile. Lascia `_internal` accanto a `MDBind.exe`.
 3. Avvia `MDBind.exe`. Scegli **Progetto → Apri** e seleziona `esempio/Relazione dimostrativa.mdbind`. La demo contiene dati fittizi.
 4. Usa **Esporta Word + PDF** e scegli la cartella di destinazione. Premi **F1** per la guida.
@@ -21,7 +21,7 @@ I progetti nuovi e duplicati usano `.mdbind`. Aprendo e salvando un vecchio file
 
 MDBind combines Markdown files with a Word template to produce DOCX and PDF documents. The interface is in Italian. Install desktop Word for print preview and PDF export. Use Chrome for Excalidraw diagrams.
 
-[Download the portable ZIP](https://github.com/archidp/mdbind-docx/releases/download/v1.0.0/MDBind-1.0.0-Portable.zip), compare its SHA-256 below, extract the full folder and run `MDBind.exe`. Choose **Progetto → Apri** and open `esempio/Relazione dimostrativa.mdbind`. Keep the project, template and source files together.
+[Download the portable ZIP](https://github.com/archidp/mdbind-docx/releases/download/v1.0.1/MDBind-1.0.1-Portable.zip), compare its SHA-256 below, extract the full folder and run `MDBind.exe`. Choose **Progetto → Apri** and open `esempio/Relazione dimostrativa.mdbind`. Keep the project, template and source files together.
 
 ## Verifica del download · Verify your download
 
@@ -30,16 +30,22 @@ L’eseguibile PyInstaller non è firmato. SmartScreen o l’antivirus possono m
 The unsigned executable may trigger Windows SmartScreen or antivirus warnings. Use the official release. Stop if the hash differs or a warning remains unresolved.
 
 ```powershell
-Get-FileHash .\MDBind-1.0.0-Portable.zip -Algorithm SHA256
+Get-FileHash .\MDBind-1.0.1-Portable.zip -Algorithm SHA256
 ```
 
-SHA-256 · v1.0.0
+SHA-256 · v1.0.1
 
 ```text
-29c30e210da6ffb8c9199243edf76fbb52179a767244d1a70d49d2fd747f0b5f
+62e7adde9e2bf274dcb6c3477e27c306ac515c4a7297c2c46b10dc6f706084c9
 ```
 
 ![Modifica del Markdown nella sezione di riepilogo](docs/editor1.png)
+
+## Skill per Codex e Claude
+
+Apri **Aiuto → Skill per Codex e Claude…**. Puoi copiare le istruzioni nella chat oppure esportare la cartella `mdbind-authoring` con il file `SKILL.md`.
+
+Per installarla nel progetto di lavoro, inserisci la cartella in `.agents/skills` per Codex oppure in `.claude/skills` per Claude Code. La skill guida la preparazione dei Markdown e dei modelli DOCX, con esempi di segnaposto e associazioni tra sezioni e file.
 
 ## Sviluppo
 

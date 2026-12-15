@@ -568,7 +568,8 @@ class Window(QMainWindow):
             "Vista": [("Mostra o nascondi anteprima Word", self.toggle_preview, "Ctrl+Shift+P"),
                       ("Cerca nella struttura", self.focus_search, "Ctrl+F"),
                       ("Tema chiaro/scuro", self.toggle_theme, "")],
-            "Aiuto": [("Primi passi", self.show_help, "F1")]
+            "Aiuto": [("Primi passi", self.show_help, "F1"),
+                      ("Skill per Codex e Claude…", self.show_authoring_skill, "")]
         }
         tips = {
             "Cambia template…": "Le associazioni vengono ritrovate dal codice CAM o, nei template nuovi, dal testo prima e dopo il segnaposto. Alla fine compare un riepilogo.",
@@ -592,6 +593,51 @@ class Window(QMainWindow):
                     action.setToolTip(tips[label])
                 if shortcut:
                     action.setShortcut(QKeySequence(shortcut))
+
+    def show_authoring_skill(self):
+        skill = Path(__file__).with_name("skills") / "mdbind-authoring" / "SKILL.md"
+        try:
+            instructions = skill.read_text(encoding="utf-8")
+        except OSError as exc:
+            self.error(exc)
+            return
+
+        dialog = QDialog(self, windowTitle="Skill MDBind per Codex e Claude")
+        dialog.resize(830, 680)
+        layout = QVBoxLayout(dialog)
+        intro = QLabel(
+            "Copia il testo in una chat oppure esporta la skill. Per installarla nel progetto, "
+            "metti la cartella mdbind-authoring in .agents/skills per Codex "
+            "oppure a .claude/skills per Claude Code."
+        )
+        intro.setWordWrap(True)
+        layout.addWidget(intro)
+        preview = QPlainTextEdit(instructions, readOnly=True)
+        layout.addWidget(preview)
+
+        def export_skill():
+            folder = QFileDialog.getExistingDirectory(dialog, "Scegli dove esportare la cartella della skill")
+            if not folder:
+                return
+            target = Path(folder) / skill.parent.name / skill.name
+            try:
+                target.parent.mkdir(exist_ok=True)
+                with target.open("x", encoding="utf-8") as file:
+                    file.write(instructions)
+            except FileExistsError:
+                QMessageBox.information(dialog, "Skill già presente", f"Il file esiste già.\n{target}")
+            except OSError as exc:
+                self.error(exc)
+            else:
+                QMessageBox.information(dialog, "Skill esportata", str(target))
+
+        actions = QHBoxLayout()
+        actions.addWidget(self.button("Copia testo", lambda: QApplication.clipboard().setText(instructions)))
+        actions.addWidget(self.button("Esporta skill…", export_skill))
+        actions.addStretch()
+        actions.addWidget(self.button("Chiudi", dialog.accept))
+        layout.addLayout(actions)
+        dialog.exec()
 
     def show_help(self):
         path = Path(__file__).with_name("primi_passi.html")
