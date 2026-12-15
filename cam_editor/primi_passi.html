@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Guida a MDBind</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; font-size: 11pt; margin: 24px; }
+    h1 { font-size: 24pt; }
+    h2 { font-size: 16pt; margin-top: 22px; }
+    h3 { font-size: 12pt; margin-top: 14px; }
+    li { margin-bottom: 6px; }
+    code { font-family: Consolas, monospace; }
+    th, td { padding: 6px; border: 1px solid #8891a0; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Guida a MDBind</h1>
+  <p>MDBind compone una relazione a partire da un template Word, dai Markdown associati e dai valori compilati nel progetto. Apri questa guida con <strong>F1</strong> oppure lascia il puntatore su un comando per leggerne la descrizione.</p>
+  <p><a href="#progetto">Progetto e template</a> · <a href="#compilazione">Compilazione</a> · <a href="#impaginazione">Impaginazione</a> · <a href="#esportazione">Esportazione e indice</a> · <a href="#obsidian">Obsidian</a> · <a href="#protezioni">Protezioni e modifiche esterne</a></p>
+
+  <h2 id="progetto">Progetto e template</h2>
+  <p>Per provare l’app con materiale già collegato, apri <strong>Progetto → Apri…</strong> e seleziona <code>esempio/Relazione dimostrativa.mdbind</code> nella cartella del software.</p>
+  <ol>
+    <li>Prepara il template <code>.docx</code>. Usa gli stili <strong>Titolo 1</strong>, <strong>Titolo 2</strong> e successivi per ottenere la gerarchia nell’albero a sinistra.</li>
+    <li>Inserisci i segnaposto dove devono comparire il testo Markdown o i valori compilati in MDBind.</li>
+    <li>Scegli <strong>Progetto → Nuovo…</strong>, carica il DOCX e salva il progetto <code>.mdbind</code>. MDBind crea una copia di lavoro del template e assegna gli identificativi ai segnaposto.</li>
+  </ol>
+  <table cellspacing="0">
+    <tr><th>Segnaposto</th><th>Come inserirlo</th><th>Come compilarlo</th></tr>
+    <tr><td><code>{{MD}}</code></td><td>Da solo in un paragrafo, anche in una cella.</td><td>Associa un file Markdown al criterio.</td></tr>
+    <tr><td><code>{{SCHEMA}}</code></td><td>Da solo in un paragrafo, anche in una cella.</td><td>Associa un file <code>.excalidraw</code> da visualizzare nella relazione.</td></tr>
+    <tr><td><code>{{CAMPO}}</code></td><td>Dopo l’etichetta, per esempio <code>Committente: {{CAMPO}}</code>, oppure nel paragrafo successivo. Usa un campo per paragrafo. In tabella, metti l’etichetta nella cella a sinistra.</td><td>Digita il valore direttamente nell’app. Selezionando un campo in tabella si apre tutta la griglia.</td></tr>
+  </table>
+  <p>Per riprendere il lavoro, riapri il <code>.mdbind</code>. Conserva anche la copia di lavoro del template, i Markdown e le risorse collegate. Per sostituire il template mantenendo associazioni e valori, parti dalla copia di lavoro con gli identificativi CAM e usa <strong>Progetto → Cambia template…</strong>.</p>
+
+  <h2 id="compilazione">Compilazione</h2>
+  <p>Usa <strong>+</strong> e <strong>−</strong> accanto a <strong>Struttura della relazione</strong> per espandere o comprimere tutti i rami. I pulsanti <strong>Editor Markdown</strong>, <strong>Anteprima PDF</strong> e <strong>Editor + PDF</strong> cambiano la disposizione della finestra mantenendo visibile l’albero.</p>
+  <h3>Criteri Markdown</h3>
+  <p>Seleziona un criterio a sinistra e premi <strong>Associa o ricollega Markdown</strong>. Nella colonna <strong>File</strong>, <strong>○</strong> indica un Markdown da associare e <strong>✎</strong> un campo da compilare direttamente in MDBind. La ricerca filtra l’albero e il riquadro <strong>Testo rilevato nel template</strong> mostra il contesto intorno al segnaposto. Trascina il divisore per dare più spazio al riquadro.</p>
+  <p>Premi <strong>Ctrl+F</strong> per cercare un capitolo, un file o una frase. Puoi restringere la ricerca scegliendo uno stato sotto la casella di testo. Per esempio, scegli <strong>File da associare</strong> e digita il titolo di un capitolo per vedere quanti segnaposti Markdown o Excalidraw attendono un file in quel capitolo. Il contatore indica i segnaposti trovati sul totale della relazione. I rami con risultati si aprono automaticamente. Cancella il testo e scegli <strong>Tutti i segnaposti</strong> per ripristinare i rami che avevi aperto.</p>
+  <ul>
+    <li><strong>Visuale</strong> mostra il contenuto formattato e consente di modificare i blocchi semplici compatibili.</li>
+    <li><strong>Sorgente</strong> mostra il Markdown. Usala per tabelle complesse, collegamenti e blocchi strutturati.</li>
+    <li><strong>Affiancata</strong> mostra il testo Markdown e la sua anteprima insieme.</li>
+  </ul>
+  <p>Salva con <strong>Ctrl+S</strong> o attiva <strong>Progetto → Salvataggio automatico</strong>. Puoi usare <strong>Copia Markdown per ChatGPT</strong> per copiare negli appunti il titolo e il testo del criterio. <strong>Importa Markdown aggiornato…</strong> mostra il confronto prima di applicare una revisione.</p>
+  <h3>Campi Word e tabelle</h3>
+  <p>Seleziona un campo nell’albero e digita il valore. Se il campo appartiene a una tabella, puoi compilare tutte le celle con <code>{{CAMPO}}</code> nella stessa schermata. Le altre celle forniscono il contesto. Usa <strong>Salva campo</strong>, <strong>Salva campi tabella</strong> o <strong>Ctrl+S</strong>. I valori sono salvati direttamente nel file <code>.mdbind</code> del progetto. I campi lasciati vuoti escono vuoti nel documento finale.</p>
+
+  <h3>Inserire immagini</h3>
+  <ol>
+    <li>Salva l’immagine, per esempio un file PNG o JPEG, accanto al Markdown associato a <code>{{MD}}</code> oppure nella cartella degli allegati del vault.</li>
+    <li>In modalità <strong>Sorgente</strong> o <strong>Affiancata</strong>, inserisci <code>![Schema dell’intervento](schema.png)</code>. Se il file è nella sottocartella <code>allegati</code>, usa <code>![Schema dell’intervento](allegati/schema.png)</code>. Puoi usare anche la sintassi Obsidian <code>![[allegati/schema.png|460]]</code>, dove <code>460</code> è la larghezza richiesta in pixel.</li>
+    <li>Salva con <strong>Ctrl+S</strong> e controlla il risultato con <strong>Aggiorna anteprima</strong>. L’immagine viene incorporata nella relazione esportata.</li>
+  </ol>
+  <p>Da <strong>Impaginazione → Immagini…</strong> puoi impostare larghezza massima, allineamento e didascalie numerate. Nell’esempio Markdown, <em>Schema dell’intervento</em> è il testo alternativo usato per la didascalia se l’opzione è attiva. Se l’immagine manca, controlla nome e percorso del file nelle segnalazioni dell’anteprima.</p>
+
+  <h3>Schemi Excalidraw</h3>
+  <p>Associa il file <code>.excalidraw</code> a <code>{{SCHEMA}}</code> oppure incorporalo in un Markdown con <code>![[schema.excalidraw|460]]</code> o <code>![Schema](schema.excalidraw)</code>. Lo schema compare nell’anteprima impaginata e nel Word o PDF esportato. Modifica e salva il file originale nello stesso percorso. Con <strong>Aggiornamento automatico</strong> l’anteprima si rigenera dopo il salvataggio, altrimenti usa <strong>Aggiorna anteprima</strong>. Il rendering locale degli schemi richiede Google Chrome.</p>
+
+  <h2 id="impaginazione">Impaginazione</h2>
+  <h3>Configurare gli stili del template Word</h3>
+  <ol>
+    <li>In Word, definisci nel template gli stili di paragrafo e di tabella che vuoi usare. Per esempio, crea <strong>Corpo CAM</strong> per il testo e <strong>Verifica CAM</strong> per i sottotitoli. Se vuoi che un sottotitolo entri nel sommario automatico, basalo su uno stile <strong>Titolo</strong> con il livello desiderato, oppure includilo nelle opzioni del sommario di Word.</li>
+    <li>In MDBind, apri il progetto e scegli <strong>Impaginazione → Configura output Word…</strong>, disponibile anche dall’ingranaggio. Le liste mostrano gli stili della copia di lavoro del template. Le voci <strong>Predefinito</strong> ripristinano la corrispondenza standard.</li>
+    <li>Salva la configurazione e controlla il risultato con <strong>Aggiorna anteprima</strong>. Le associazioni sono salvate nel progetto e vengono applicate anche all’esportazione.</li>
+  </ol>
+  <table cellspacing="0">
+    <tr><th>Contenuto Markdown</th><th>Voce da configurare</th><th>Esempio di stile Word</th></tr>
+    <tr><td>Paragrafo di testo</td><td>Testo normale</td><td>Corpo CAM</td></tr>
+    <tr><td><code>## Verifica</code> e <code>### Evidenze</code></td><td>Titolo 2 e Titolo 3</td><td>Verifica CAM e Titolo 3</td></tr>
+    <tr><td>Elenchi, citazioni e blocchi di codice</td><td>Elenco puntato o numerato, Citazione e Codice</td><td>Stili di paragrafo del template</td></tr>
+    <tr><td>Tabella Markdown</td><td>Stile tabella e Testo nelle tabelle</td><td>Una griglia per bordi e riempimenti e uno stile di paragrafo per il testo delle celle</td></tr>
+    <tr><td>Didascalia automatica delle immagini, se attiva</td><td>Didascalia</td><td>Didascalia</td></tr>
+  </table>
+  <p>Per esempio, assegnando <strong>Verifica CAM</strong> a <strong>Titolo 2</strong>, il blocco <code>## Verifica</code> riceve quello stile nel DOCX. I livelli Markdown vanno da <code>#</code> a <code>######</code> e si mappano su <strong>Titolo 1</strong> fino a <strong>Titolo 6</strong>. I titoli già scritti nel template mantengono i propri stili.</p>
+  <h3>Regolare uno stile già associato</h3>
+  <p>Usa <strong>Impaginazione → Stili Word…</strong> per modificare carattere, dimensione, interlinea, spaziatura e rientri dello stile associato. Per i titoli puoi attivare <strong>Mantieni con successivo</strong> per tenerli insieme al primo paragrafo. I campi lasciati vuoti rispettano le impostazioni del template. Se più elementi usano lo stesso stile Word, una modifica allo stile si riflette su tutti i paragrafi del documento generato che lo usano.</p>
+  <p>Usa <strong>Impaginazione → Tabelle…</strong> per regolare l’allineamento, la ripetizione dell’intestazione e la divisione delle righe fra pagine. Per tre colonne, i pesi <code>1,2,1</code> assegnano alla colonna centrale una larghezza doppia rispetto alle altre.</p>
+  <p>Se uno stile nuovo non compare nelle liste, salva le modifiche nella copia di lavoro del template o ricollega quella copia con <strong>Progetto → Cambia template…</strong>. Conserva gli identificativi dei segnaposto per mantenere i collegamenti. Se cambi il template e uno stile associato non è più disponibile, controlla la mappatura prima di esportare.</p>
+  <ul>
+    <li>Seleziona un titolo, un criterio o un campo nell’albero per raggiungere il punto corrispondente nell’anteprima. Usa <strong>Aggiorna anteprima</strong> per rigenerare l’impaginato. Se compare <strong>Aggiornato con segnalazioni</strong>, premi <strong>Segnalazioni</strong> per leggere i dettagli. Con <strong>Copia elenco</strong> puoi conservare i problemi da correggere. L’anteprima impaginata richiede Microsoft Word desktop.</li>
+  </ul>
+
+  <h2 id="esportazione">Esportazione e aggiornamento dell’indice</h2>
+  <ul>
+    <li><strong>Esporta Word</strong> crea un DOCX modificabile. Per ricalcolare l’indice nel DOCX dopo aver esportato o apportato modifiche in Word, usa <strong>Aggiorna indice di un DOCX…</strong>.</li>
+    <li><strong>Esporta PDF</strong> aggiorna l’indice durante la generazione del PDF. <strong>Esporta Word + PDF</strong> salva l’indice aggiornato anche nel DOCX.</li>
+  </ul>
+  <h3>Perché il comando chiede di scegliere un file Word</h3>
+  <p><strong>Aggiorna indice di un DOCX…</strong> interviene su un file Word già esistente. La finestra serve a scegliere esattamente quale copia aggiornare, per esempio l’ultimo DOCX esportato o una copia modificata in Word.</p>
+  <ol>
+    <li>Salva e chiudi in Word il documento da aggiornare.</li>
+    <li>In MDBind fai clic su <strong>Aggiorna indice di un DOCX…</strong> e scegli il documento finale <code>.docx</code>.</li>
+    <li>Attendi la conferma nella barra di stato. Microsoft Word desktop ricalcola il sommario o l’indice analitico automatico, inclusi i numeri di pagina, e salva il risultato nello stesso file.</li>
+  </ol>
+  <p>Se MDBind segnala che manca un indice automatico, controlla in Word che il sommario sia un campo automatico. Puoi inserirlo da <strong>Riferimenti → Sommario</strong> usando una delle opzioni automatiche. Il PDF che hai già esportato va generato di nuovo per includere il nuovo indice.</p>
+
+  <h2 id="obsidian">Obsidian e risorse collegate</h2>
+  <p>Usa <strong>Progetto → Cartella vault…</strong> per indicare la radice dei Markdown e delle risorse, comprese immagini e note collegate tramite wikilink. Nel menu <strong>Markdown → Apri in Obsidian</strong> puoi aprire quella cartella come vault. Alla prima apertura, se la cartella non è registrata, MDBind apre il gestore dei vault e copia il percorso. In Obsidian usa <strong>Apri cartella come vault</strong>.</p>
+
+  <h2 id="protezioni">Protezioni e modifiche esterne</h2>
+  <p>Usa <strong>Markdown → Protezione normativa…</strong> per proteggere un documento intero o le sezioni del Markdown comprese tra questi due marcatori:</p>
+  <pre>&lt;!-- cam:protetto --&gt;
+Testo da proteggere
+&lt;!-- /cam:protetto --&gt;</pre>
+  <p>Se Obsidian o un altro editor ha modificato il file su disco mentre avevi modifiche locali, usa <strong>Markdown → Risolvi modifica esterna…</strong> per confrontare le versioni. Prima di esportare, verifica le segnalazioni dell’anteprima e associa i Markdown ancora mancanti.</p>
+</body>
+</html>

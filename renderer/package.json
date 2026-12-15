@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "esbuild": "0.25.5",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  }
+}
