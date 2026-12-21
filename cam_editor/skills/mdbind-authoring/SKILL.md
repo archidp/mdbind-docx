@@ -36,6 +36,14 @@ description: Crea, adatta o verifica relazioni Markdown e modelli Word DOCX per 
 | Cella «Committente» accanto a una cella con `{{CAMPO}}` | Valore inserito nell'app |
 | Titolo «Schema», seguito da un paragrafo con `{{SCHEMA}}` | `allegati/processo.excalidraw` |
 
+## Esportazione da terminale
+
+Se hai i sorgenti configurati e il progetto è già associato, esegui dalla radice del repository
+`.\relazioni-cam.cmd export "percorso del progetto.mdbind"` per Word e PDF. Sono supportati anche i file `.cam.json`.
+Usa `-f word` o `-f pdf` per un solo formato e `-o "cartella"` per la destinazione.
+Il comando legge i file salvati su disco. Controlla `$LASTEXITCODE`, verifica i file indicati in uscita e comunica i percorsi.
+Se il comando fallisce, segnala la causa e rispetta i controlli di esportazione.
+
 ## Verifica prima della consegna
 
 1. Controlla che il DOCX contenga i marcatori previsti, che ciascun blocco abbia una sorgente e che le risorse relative esistano nella cartella del progetto.

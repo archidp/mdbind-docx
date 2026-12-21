@@ -62,6 +62,21 @@ node renderer/build.mjs
 
 Ambiente verificato con Python 3.14, Windows 11 e Microsoft Word 16.
 
+## Esportazione da terminale
+
+Dopo la configurazione dei sorgenti, esegui questi comandi in PowerShell dalla cartella del repository.
+
+```powershell
+.\relazioni-cam.cmd export ".\esempio\Relazione dimostrativa.mdbind"
+.\relazioni-cam.cmd export ".\esempio\Relazione dimostrativa.mdbind" -f word
+.\relazioni-cam.cmd export ".\esempio\Relazione dimostrativa.mdbind" -f pdf -o ".\Consegne"
+.\relazioni-cam.cmd export --help
+```
+
+Il comando accetta anche progetti `.cam.json`. Legge i file salvati su disco e genera entrambi i formati per impostazione predefinita. Il PDF richiede Microsoft Word desktop. Ogni esecuzione crea una sottocartella univoca in `Export` accanto al progetto oppure nella cartella indicata con `-o`.
+
+Per gli script puoi usare anche `.\.venv\Scripts\python.exe -m cam_editor export` con gli stessi argomenti. Il comando stampa un percorso per riga e restituisce codice zero in caso di successo. In caso di errore, controlla il messaggio su stderr e `$LASTEXITCODE`.
+
 ## Prova guidata
 
 In MDBind, premi **F1** oppure scegli **Aiuto → Primi passi**. La stessa guida si può aprire nel browser dal file [Primi passi](cam_editor/primi_passi.html).
