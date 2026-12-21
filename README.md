@@ -62,18 +62,26 @@ node renderer/build.mjs
 
 Ambiente verificato con Python 3.14, Windows 11 e Microsoft Word 16.
 
-## Esportazione da terminale
+## Comandi CLI per PowerShell
 
-Dopo la configurazione dei sorgenti, esegui questi comandi in PowerShell dalla cartella del repository.
+Dopo aver seguito la sezione [Sviluppo](#sviluppo), apri PowerShell nella cartella del repository e imposta il percorso del progetto. Puoi usare la demo oppure indicare un tuo file `.mdbind` o `.cam.json`.
 
 ```powershell
-.\relazioni-cam.cmd export ".\esempio\Relazione dimostrativa.mdbind"
-.\relazioni-cam.cmd export ".\esempio\Relazione dimostrativa.mdbind" -f word
-.\relazioni-cam.cmd export ".\esempio\Relazione dimostrativa.mdbind" -f pdf -o ".\Consegne"
-.\relazioni-cam.cmd export --help
+$progetto = ".\esempio\Relazione dimostrativa.mdbind"
 ```
 
-Il comando accetta anche progetti `.cam.json`. Legge i file salvati su disco e genera entrambi i formati per impostazione predefinita. Il PDF richiede Microsoft Word desktop. Ogni esecuzione crea una sottocartella univoca in `Export` accanto al progetto oppure nella cartella indicata con `-o`.
+| Comando PowerShell | Descrizione |
+| --- | --- |
+| `.\relazioni-cam.cmd` | Avvia l’interfaccia grafica di MDBind. |
+| `.\relazioni-cam.cmd $progetto` | Apre il progetto nell’editor. |
+| `.\relazioni-cam.cmd export $progetto` | Genera Word e PDF. Equivale a specificare `-f both`. |
+| `.\relazioni-cam.cmd export $progetto -f word` | Genera solo il documento Word modificabile (`.docx`). |
+| `.\relazioni-cam.cmd export $progetto -f pdf` | Genera solo il PDF. |
+| `.\relazioni-cam.cmd export $progetto -o ".\Consegne"` | Salva entrambi i formati in una nuova sottocartella di `Consegne`. |
+| `.\relazioni-cam.cmd export $progetto --format pdf --out ".\Consegne"` | Combina formato e destinazione usando le forme estese di `-f` e `-o`. |
+| `.\relazioni-cam.cmd export --help` | Mostra la sintassi e le opzioni di esportazione. Accetta anche `-h`. |
+
+Salva le modifiche prima di eseguire `export`. Il comando legge i file su disco e crea una sottocartella univoca per ogni esportazione. Se ometti `-o`, trovi i risultati in `Export` accanto al progetto. La generazione del PDF richiede Microsoft Word desktop.
 
 Per gli script puoi usare anche `.\.venv\Scripts\python.exe -m cam_editor export` con gli stessi argomenti. Il comando stampa un percorso per riga e restituisce codice zero in caso di successo. In caso di errore, controlla il messaggio su stderr e `$LASTEXITCODE`.
 
